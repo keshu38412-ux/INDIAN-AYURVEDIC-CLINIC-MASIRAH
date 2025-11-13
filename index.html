@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INDAN AYURVEDIC CLINIC | Dr. Akhila C</title>
+    <style>
+        :root {
+            --primary: #1f6f5d;
+            --secondary: #f7f2e7;
+            --accent: #c6a15b;
+            --text: #2d2a26;
+            --muted: #6f6b63;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background-color: var(--secondary);
+            line-height: 1.6;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(31, 111, 93, 0.95);
+            backdrop-filter: blur(6px);
+            color: #fff;
+            padding: 16px 5vw;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.75;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            padding: 120px 5vw 100px;
+            background: linear-gradient(135deg, rgba(31, 111, 93, 0.85), rgba(31, 111, 93, 0.45)), url("https://images.unsplash.com/photo-1523475472560-d2df97ec485c?auto=format&fit=crop&w=1600&q=80") center/cover no-repeat;
+            color: #fff;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.25rem, 4vw, 3.5rem);
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 520px;
+            margin-bottom: 24px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-primary {
+            background-color: #fff;
+            color: var(--primary);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cta-secondary {
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            color: #fff;
+        }
+
+        .cta-buttons a:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 80px 5vw;
+        }
+
+        .section-title {
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .section-heading {
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            margin: 0 0 16px;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 36px;
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(31, 111, 93, 0.08);
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+        }
+
+        .about-card {
+            background: rgba(31, 111, 93, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        .doctor-photo {
+            width: 100%;
+            max-width: 240px;
+            border-radius: 18px;
+            box-shadow: 0 12px 24px rgba(31, 111, 93, 0.15);
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .treatment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .treatment-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 14px 30px rgba(31, 111, 93, 0.08);
+            border-top: 6px solid rgba(31, 111, 93, 0.35);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 35px rgba(31, 111, 93, 0.12);
+        }
+
+        .treatment-card h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        .highlight-strip {
+            margin-top: 48px;
+            background: rgba(198, 161, 91, 0.12);
+            border-radius: 18px;
+            padding: 28px;
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .highlight-strip div {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .testimonials {
+            background: #fff;
+            border-radius: 24px;
+            box-shadow: 0 18px 40px rgba(31, 111, 93, 0.08);
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .testimonial-card {
+            background: rgba(31, 111, 93, 0.08);
+            border-radius: 18px;
+            padding: 24px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: "“";
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 4rem;
+            color: rgba(31, 111, 93, 0.15);
+        }
+
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(140deg, rgba(31, 111, 93, 0.93), rgba(31, 111, 93, 0.78));
+            color: #fff;
+            border-radius: 24px;
+            padding: 70px 5vw;
+            box-shadow: 0 20px 45px rgba(31, 111, 93, 0.18);
+        }
+
+        .cta-section p {
+            max-width: 640px;
+            margin: 12px auto 32px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 36px;
+        }
+
+        .contact-info {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 16px 35px rgba(31, 111, 93, 0.08);
+        }
+
+        .contact-info ul {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0 0;
+        }
+
+        .contact-info li {
+            margin-bottom: 14px;
+        }
+
+        .contact-form {
+            background: rgba(31, 111, 93, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+        }
+
+        form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .form-status {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            transition: opacity 0.4s ease;
+        }
+
+        .form-status.success {
+            background: rgba(31, 111, 93, 0.12);
+            color: var(--primary);
+            border: 1px solid rgba(31, 111, 93, 0.25);
+        }
+
+        .form-status.error {
+            background: rgba(198, 72, 72, 0.12);
+            color: #b23939;
+            border: 1px solid rgba(198, 72, 72, 0.3);
+        }
+
+        label {
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        input,
+        textarea {
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(31, 111, 93, 0.25);
+            font: inherit;
+            background: #fff;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(31, 111, 93, 0.2);
+            outline: none;
+        }
+
+        button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(31, 111, 93, 0.18);
+        }
+
+        .map-placeholder {
+            margin-top: 24px;
+            border-radius: 16px;
+            background: repeating-linear-gradient(
+                45deg,
+                rgba(31, 111, 93, 0.08),
+                rgba(31, 111, 93, 0.08) 12px,
+                rgba(31, 111, 93, 0.18) 12px,
+                rgba(31, 111, 93, 0.18) 24px
+            );
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .map-placeholder a {
+            color: var(--primary);
+            text-decoration: none;
+            border-bottom: 2px solid rgba(31, 111, 93, 0.4);
+            padding-bottom: 4px;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .map-placeholder a:hover {
+            color: var(--accent);
+            border-color: rgba(198, 161, 91, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            padding: 36px 5vw;
+            background: var(--primary);
+            color: rgba(255, 255, 255, 0.85);
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            nav a {
+                margin-left: 0;
+                margin-right: 16px;
+            }
+
+            section {
+                padding: 60px 6vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">INDAN AYURVEDIC CLINIC</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#treatments">Treatments</a>
+            <a href="#testimonials">Stories</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div>
+                <h1>Harmony of Body, Mind &amp; Spirit</h1>
+                <p>Experience authentic Ayurvedic healing with personalized care from Dr. Akhila C. Traditional wisdom meets gentle, modern comfort to keep your family well.</p>
+                <div class="cta-buttons">
+                    <a class="cta-primary" href="#contact">Book a Consultation</a>
+                    <a class="cta-secondary" href="#treatments">View Treatments</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="about" id="about">
+            <div class="about-text">
+                <p class="section-title">Meet Dr. Akhila C</p>
+                <h2 class="section-heading">Caring, Compassionate Ayurvedic Physician</h2>
+                <p>With a deep passion for holistic wellness, Dr. Akhila C offers individualized Ayurvedic therapies that restore balance and uplift everyday wellbeing. As a female Ayurvedic physician, she understands the nuanced health needs of women and families alike. Her practice combines classic Ayurvedic principles with a nurturing approach that feels like home.</p>
+                <p>Every consultation is designed to uncover the root causes of discomfort, align the doshas, and guide you toward a sustainable lifestyle that supports long-term vitality.</p>
+            </div>
+            <div class="about-card">
+                <img class="doctor-photo" src="WhatsApp Image 2025-11-12 at 20.28.35_12ebb5be.jpg" alt="Dr. Akhila C at Indan Ayurvedic Clinic">
+                <h3>Qualifications &amp; Highlights</h3>
+                <ul>
+                    <li><strong>BAMS</strong>, Rajiv Gandhi University of Health Sciences</li>
+                    <li><strong>MOH Reg. No:</strong> 25829</li>
+                    <li>Personalized herbal formulations and dietary guidance</li>
+                    <li>Warm, family-friendly clinic environment</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="treatments" id="treatments">
+            <p class="section-title">Signature Therapies</p>
+            <h2 class="section-heading">Authentic Ayurvedic Treatments</h2>
+            <p>Discover therapies thoughtfully tailored to your unique constitution. All treatments are performed with medicated oils and preparations curated for each individual.</p>
+
+            <div class="treatment-grid">
+                <div class="treatment-card">
+                    <h3>Abhyangam (Full-Body Oil Therapy)</h3>
+                    <p>A deeply relaxing, rhythmic massage using warm medicated oils that nourishes tissues, improves circulation, and eases stress. Ideal for restoring vitality, relieving muscle aches, and balancing Vata dosha.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Shirodhara</h3>
+                    <p>Calming stream of herbal oil over the forehead to quiet the mind, promote sound sleep, and reduce anxiety. Perfect for those managing migraines, insomnia, or mental fatigue.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Customized Wellness Plans</h3>
+                    <p>Bespoke combinations of detoxification, diet guidance, yoga, and herbal support crafted by Dr. Akhila C to suit your constitution. Adjust or expand this section with more of your clinic’s specialties.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Ilakizhi (Herbal Leaf Bundle Therapy)</h3>
+                    <p>Warm bundles of medicinal leaves dipped in herbal oils are applied over the body to relieve joint inflammation, stiffness, and sports injuries while stimulating circulation.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Naranga Kizhi</h3>
+                    <p>Therapeutic application of poultices filled with warmed lemon slices, herbal powders, and oils to reduce swelling, relieve pain, and support post-trauma recovery.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Herbal Steam Bath (Swedana)</h3>
+                    <p>Gentle steam infused with Ayurvedic herbs opens the pores, eliminates toxins, and prepares the body to absorb medicated oils more effectively.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Udwarthanam</h3>
+                    <p>An invigorating dry herbal powder massage that exfoliates the skin, supports weight management, reduces cellulite, and enhances lymphatic drainage.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Nasyam</h3>
+                    <p>Medicated oils and herbal extracts are administered through the nasal passages to cleanse the head region, support sinus health, and sharpen the senses.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Pichu Therapy</h3>
+                    <p>Warm medicated oil compresses are applied and retained over affected joints, the spine, or head to alleviate chronic pain and nourish deeper tissues.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Head &amp; Face Massage</h3>
+                    <p>Soothing Ayurvedic techniques combined with herbal oils relax facial muscles, improve skin tone, ease headaches, and promote restful sleep.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Herbal Bandage Care</h3>
+                    <p>Traditional bandaging with medicated oils, powders, and leaves to support wound healing, sprains, and post-treatment protection for sensitive areas.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Ladies’ Wellness Programs</h3>
+                    <p>Hormonal balance care, prenatal and postnatal therapies, and restorative treatments tailored for women at every life stage, led by Dr. Akhila’s empathetic guidance.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Paralysis &amp; Stroke Rehabilitation</h3>
+                    <p>Targeted Ayurvedic therapies combining Abhyangam, Pizhichil, and therapeutic exercises to support mobility, nerve rejuvenation, and gradual recovery after stroke or paralysis.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Facial Palsy Care</h3>
+                    <p>Specialized Nasya, Kizhi, and facial Marma techniques to stimulate nerves, improve muscle tone, and enhance facial symmetry for Bell’s palsy and related conditions.</p>
+                </div>
+                <div class="treatment-card">
+                    <h3>Weight Management Therapy</h3>
+                    <p>Structured Udwarthanam, herbal steam, and customized diet plans to support healthy weight loss while maintaining strength and metabolic balance.</p>
+                </div>
+            </div>
+
+            <div class="highlight-strip">
+                <div>
+                    <strong>Consultation Timings</strong>
+                    <span>Daily: 9:00 AM – 1:00 PM &amp; 5:00 PM – 10:00 PM</span>
+                </div>
+                <div>
+                    <strong>Prior Booking</strong>
+                    <span>Advance appointments recommended to ensure personal attention</span>
+                </div>
+                <div>
+                    <strong>Family Care</strong>
+                    <span>Holistic programs for women, children, and seniors</span>
+                </div>
+            </div>
+        </section>
+        <section class="testimonials" id="testimonials">
+            <p class="section-title">Patient Stories</p>
+            <h2 class="section-heading">What People Are Sharing</h2>
+            <p>Collect and showcase encouraging words from your patients. Their experiences help new visitors feel confident and comforted.</p>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>“The Abhyangam sessions at Indan Ayurvedic Clinic made a remarkable difference to my back pain. Dr. Akhila’s warm care is felt from the very first visit.”</p>
+                    <strong>- Happy Patient</strong>
+                </div>
+                <div class="testimonial-card">
+                    <p>“I felt truly heard. The personalized plan balanced my lifestyle and diet, and I’m sleeping better than I have in years.”</p>
+                    <strong>- Wellness Seeker</strong>
+                </div>
+                <div class="testimonial-card">
+                    <p>“The clinic ambience is peaceful, and treatments are thoughtfully explained. Highly recommended for anyone new to Ayurveda.”</p>
+                    <strong>- First-Time Visitor</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2 class="section-heading">Ready to Begin Your Healing Journey?</h2>
+            <p>Book a personalized consultation with Dr. Akhila C to understand your unique constitution and the therapies that will help you thrive.</p>
+            <a class="cta-primary" href="#contact">Schedule an Appointment</a>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="contact-info">
+                <p class="section-title">Visit &amp; Connect</p>
+                <h2 class="section-heading">We’re Here for You</h2>
+                <p>Update these details with the clinic’s accurate contact and location information. Add WhatsApp, Instagram, or Facebook links if available.</p>
+                <ul>
+                    <li><strong>Phone:</strong> <span>9986374</span></li>
+                    <li><strong>Email:</strong> <span><a href="mailto:indianayurvedicclinicmasirah@gmail.com">indianayurvedicclinicmasirah@gmail.com</a></span></li>
+                    <li><strong>Address:</strong> <span>P.O Box 44, Code-99, Masirah Island, Oman</span></li>
+                </ul>
+                <div class="map-placeholder">
+                    <a href="https://maps.app.goo.gl/jyhb9VLBjHsbUqjD6" target="_blank" rel="noopener">View Indan Ayurvedic Clinic on Google Maps</a>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Request an Appointment</h3>
+                <form action="#" method="post">
+                    <div>
+                        <label for="name">Full Name</label>
+                        <input id="name" name="name" type="text" placeholder="Your Name" required>
+                    </div>
+                    <div>
+                        <label for="phone">Phone Number</label>
+                        <input id="phone" name="phone" type="tel" placeholder="Contact Number" required>
+                    </div>
+                    <div>
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="Email (optional)">
+                    </div>
+                    <div>
+                        <label for="date">Preferred Date</label>
+                        <input id="date" name="date" type="date">
+                    </div>
+                    <div>
+                        <label for="message">Health Concern / Notes</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Share any symptoms or goals"></textarea>
+                    </div>
+                    <button type="submit">Submit Request</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © <span id="year"></span> Indan Ayurvedic Clinic. Crafted with care for holistic wellbeing.
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="INDAN AYURVEDIC CLINIC.js"></script>
+</body>
+</html>
